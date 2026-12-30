@@ -79,7 +79,7 @@ export function summarizeInvoices(invoices, today = new Date()) {
         summary.overdueCount += 1;
       }
 
-      if (invoice.paidAt) {
+      if (status === "paid" && invoice.paidAt) {
         const paidDate = new Date(`${invoice.paidAt}T12:00:00`);
         if (paidDate.getMonth() === currentMonth && paidDate.getFullYear() === currentYear) {
           summary.paidThisMonth += invoice.amount;

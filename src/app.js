@@ -1,3 +1,4 @@
+import { weekendDeadlines } from "./weekends.js";
 import { getInvoiceStatus, seedInvoices, summarizeInvoices } from "./data.js";
 import { initializeStatusFilter } from "./features/status-filter.js";
 import { initializeRevenueChart } from "./features/revenue-chart.js";
@@ -57,6 +58,15 @@ export function renderDashboard() {
   document.querySelector("#overdue-total").textContent = formatCurrency(summary.overdue);
   document.querySelector("#overdue-count").textContent = `${summary.overdueCount} ${summary.overdueCount === 1 ? "invoice" : "invoices"}`;
   document.querySelector("#invoice-count").textContent = `${invoices.length} invoices tracked`;
+
+  const weekend = document.querySelector("#weekend");
+  const deadlines = weekendDeadlines(invoices);
+  weekend.hidden = deadlines.length === 0;
+  weekend.querySelector("ul").replaceChildren(...deadlines.map((invoice) => {
+    const item = document.createElement("li");
+    item.textContent = `${formatDate(invoice.dueAt)} · ${invoice.client} (${invoice.id}) · ${formatCurrency(invoice.amount)}`;
+    return item;
+  }));
 
   const rows = document.querySelector("#invoice-rows");
   rows.replaceChildren(...invoices.map(createInvoiceRow));

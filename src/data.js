@@ -97,9 +97,9 @@ export function daysOverdue(invoice, today = new Date()) {
     return 0;
   }
 
-  const dueDate = new Date(`${invoice.dueAt}T12:00:00`);
-  const currentDate = new Date(today);
-  currentDate.setHours(12, 0, 0, 0);
-  return Math.max(1, Math.floor((currentDate.getTime() - dueDate.getTime()) / DAY_IN_MS));
+  // Compare calendar labels without counting the hours lost or gained at DST.
+  const currentDay = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  const dueDay = Date.parse(invoice.dueAt);
+  return Math.max(1, (currentDay - dueDay) / DAY_IN_MS);
 }
 

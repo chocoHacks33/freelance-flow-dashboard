@@ -35,7 +35,8 @@ function createInvoiceRow(invoice) {
 
   const values = [invoice.id, invoice.client, formatDate(invoice.dueAt), formatCurrency(invoice.amount)];
   values.forEach((value) => {
-    const cell = document.createElement("td");
+    const cell = document.createElement(row.cells.length ? "td" : "th");
+    if (cell.tagName === "TH") cell.scope = "row";
     cell.textContent = value;
     row.append(cell);
   });

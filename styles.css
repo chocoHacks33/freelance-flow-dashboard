@@ -182,7 +182,7 @@ td {
   white-space: nowrap;
 }
 
-th {
+thead th {
   color: #61716c;
   font-size: 0.75rem;
   letter-spacing: 0.08em;
@@ -251,3 +251,14 @@ footer p {
   }
 }
 
+tbody th {
+  font-weight: 600;
+}
+
+.table-wrap:focus-visible {
+  outline-offset: -3px;
+}
+
+.invoice-panel {
+  min-width: 0;
+}

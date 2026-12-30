@@ -1,10 +1,12 @@
 const DAY_IN_MS = 86_400_000;
 
-function dateFromToday(offset) {
-  const date = new Date();
+export function dateFromToday(offset, today = new Date()) {
+  const date = new Date(today);
   date.setHours(12, 0, 0, 0);
   date.setDate(date.getDate() + offset);
-  return date.toISOString().slice(0, 10);
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${date.getFullYear()}-${month}-${day}`;
 }
 
 export const seedInvoices = [

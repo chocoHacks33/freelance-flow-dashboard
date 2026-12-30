@@ -47,6 +47,17 @@ function createInvoiceRow(invoice) {
   statusCell.append(statusPill);
   row.append(statusCell);
 
+  const payment = document.createElement("td");
+  if (status === "paid" && invoice.paidAt) {
+    const date = document.createElement("time");
+    date.dateTime = invoice.paidAt;
+    date.textContent = formatDate(invoice.paidAt);
+    payment.append(date);
+  } else {
+    payment.textContent = status === "paid" ? "Unknown" : "Unpaid";
+  }
+  row.append(payment);
+
   return row;
 }
 

@@ -1,3 +1,4 @@
+import { watchDay } from "./day-refresh.js";
 import { getInvoiceStatus, seedInvoices, summarizeInvoices } from "./data.js";
 import { initializeStatusFilter } from "./features/status-filter.js";
 import { initializeRevenueChart } from "./features/revenue-chart.js";
@@ -81,3 +82,4 @@ initializeInvoiceForm(dashboard);
 initializeCsvExport(dashboard);
 initializeAgingInsight(dashboard);
 
+watchDay(renderDashboard);

@@ -17,7 +17,15 @@
       <p class="header-note">A lightweight view of invoices and cash flow.</p>
     </header>
 
+    <noscript>
+      <style>
+        .dashboard > :not(noscript) { display: none; }
+      </style>
+    </noscript>
     <main id="main-content" class="dashboard" tabindex="-1">
+      <noscript>
+        <p class="panel">Enable JavaScript and reload to calculate balances and view invoices.</p>
+      </noscript>
       <section class="summary-grid" aria-label="Invoice summary">
         <article class="metric-card">
           <p>Paid this month</p>

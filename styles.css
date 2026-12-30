@@ -258,3 +258,7 @@ tbody th {
 .table-wrap:focus-visible {
   outline-offset: -3px;
 }
+
+.invoice-panel {
+  min-width: 0;
+}

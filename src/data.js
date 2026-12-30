@@ -58,7 +58,7 @@ export function getInvoiceStatus(invoice, today = new Date()) {
     return "paid";
   }
 
-  const dueDate = new Date(`${invoice.dueAt}T23:59:59`);
+  const dueDate = new Date(`${invoice.dueAt}T23:59:59.999`);
   return dueDate.getTime() < today.getTime() ? "overdue" : "outstanding";
 }
 

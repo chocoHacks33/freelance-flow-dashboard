@@ -1,3 +1,5 @@
+import { formatCurrency } from "./currency.js";
+export { formatCurrency };
 import { getInvoiceStatus, seedInvoices, summarizeInvoices } from "./data.js";
 import { initializeStatusFilter } from "./features/status-filter.js";
 import { initializeRevenueChart } from "./features/revenue-chart.js";
@@ -7,21 +9,11 @@ import { initializeAgingInsight } from "./features/aging-insight.js";
 
 let invoices = [...seedInvoices];
 
-const currency = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 0
-});
-
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   month: "short",
   day: "numeric",
   year: "numeric"
 });
-
-export function formatCurrency(value) {
-  return currency.format(value);
-}
 
 function formatDate(value) {
   return dateFormatter.format(new Date(`${value}T12:00:00`));
